@@ -1,0 +1,49 @@
+.plan-selection-modal .modal-content {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.plan-selection-modal .modal-header {
+  padding: 2rem 2rem 0 2rem;
+}
+
+.plan-selection-modal .modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar for modal */
+.plan-selection-modal .modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.plan-selection-modal .modal-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.plan-selection-modal .modal-body::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.plan-selection-modal .modal-body::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .plan-selection-modal .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  .plan-selection-modal .modal-header {
+    padding: 1.5rem 1.5rem 0 1.5rem;
+  }
+
+  .plan-selection-modal .modal-body {
+    padding: 1.5rem;
+    max-height: 75vh;
+  }
+}
