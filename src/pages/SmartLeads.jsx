@@ -281,6 +281,29 @@ const SmartLeads = () => {
     }
   };
 
+  useEffect(() => {
+    const leadId = detailModal.item?.lead?.id;
+    if (!detailModal.show || !leadId) return undefined;
+    const timer = setInterval(async () => {
+      try {
+        const msgRes = await smartLeadService.getMessages(leadId);
+        const next = Array.isArray(msgRes?.data) ? msgRes.data : [];
+        setMessages((prev) => {
+          if (
+            prev.length === next.length &&
+            (prev.length === 0 || prev[prev.length - 1]?.id === next[next.length - 1]?.id)
+          ) {
+            return prev;
+          }
+          return next;
+        });
+      } catch {
+        // ignore transient poll errors
+      }
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [detailModal.show, detailModal.item?.lead?.id]);
+
   const handleSendChat = async (e) => {
     e.preventDefault();
     if (!chatText.trim() || !detailModal.item) return;
